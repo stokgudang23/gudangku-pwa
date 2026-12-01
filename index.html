@@ -1,43 +1,30 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14213d">
-  <meta name="description" content="GudangKu - aplikasi manajemen stok bahan baku dan barang jadi">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.svg">
-  <title>GudangKu</title>
-  <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f3f6fc;color:#14213d}
-    .shell{height:100dvh;display:flex;flex-direction:column}.top{height:54px;flex:0 0 54px;background:#14213d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:0 2px 10px #0002}
-    .brand{font-weight:800;letter-spacing:.4px;display:flex;align-items:center;gap:9px}.mark{width:30px;height:30px;border-radius:9px;background:#3568e8;display:grid;place-items:center;font-weight:900}
-    #install{border:0;border-radius:9px;background:#fff;color:#19366b;font-weight:700;padding:8px 12px;display:none}
-    .frame-wrap{position:relative;flex:1;min-height:0}iframe{border:0;width:100%;height:100%;display:block;background:white}
-    .hint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;background:#f3f6fc;line-height:1.6}
-    @media(max-width:600px){.top{height:48px;flex-basis:48px;padding:0 10px}.brand{font-size:14px}#install{padding:7px 10px;font-size:12px}}
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <header class="top"><div class="brand"><span class="mark">G</span> GUDANGKU</div><button id="install">Install Aplikasi</button></header>
-    <main class="frame-wrap">
-      <iframe id="app" title="Aplikasi GudangKu" allow="clipboard-read; clipboard-write"></iframe>
-      <div class="hint" id="hint">Alamat Google Apps Script belum diatur. Buka file <b>config.js</b> di GitHub, lalu isi URL Web App yang berakhiran <b>/exec</b>.</div>
-    </main>
-  </div>
-  <script src="config.js"></script>
-  <script>
-    const frame=document.getElementById('app');
-    const hint=document.getElementById('hint');
-    const url=(window.GUDANGKU_CONFIG||{}).APP_URL||'';
-    if(url && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)) frame.src=url;
-    else {frame.style.display='none';hint.style.display='flex';}
-    let installEvent;
-    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;document.getElementById('install').style.display='block';});
-    document.getElementById('install').addEventListener('click',async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;document.getElementById('install').style.display='none';});
-    if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
-  </script>
-</body>
-</html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213d"><meta name="description" content="GudangKu - aplikasi manajemen stok">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>GudangKu</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f3f6fc;color:#14213d}
+.shell{height:100dvh;display:flex;flex-direction:column}.top{height:54px;flex:0 0 54px;background:#14213d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.brand{font-weight:800;display:flex;align-items:center;gap:9px}.mark{width:30px;height:30px;border-radius:9px;background:#3568e8;display:grid;place-items:center}
+#install{border:0;border-radius:9px;background:white;color:#19366b;font-weight:700;padding:8px 12px;display:none}
+.frame-wrap{position:relative;flex:1;min-height:0}iframe{border:0;width:100%;height:100%;display:block;background:white}
+.hint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;line-height:1.6}
+@media(max-width:600px){.top{height:48px;flex-basis:48px;padding:0 10px}}
+</style></head><body><div class="shell">
+<header class="top"><div class="brand"><span class="mark">G</span> GUDANGKU</div><button id="install" type="button">Install Aplikasi</button></header>
+<main class="frame-wrap"><iframe id="app" title="Aplikasi GudangKu" allow="clipboard-read; clipboard-write"></iframe>
+<div class="hint" id="hint">Alamat Google Apps Script belum diatur. Isi URL Web App pada file <b>config.js</b> yang berakhiran <b>/exec</b>.</div></main></div>
+<script src="./config.js"></script><script>
+const frame=document.getElementById('app'),hint=document.getElementById('hint');
+const url=(window.GUDANGKU_CONFIG||{}).APP_URL||'';
+if(url&&/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url))frame.src=url;
+else{frame.style.display='none';hint.style.display='flex'}
+let installEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;document.getElementById('install').style.display='block'});
+document.getElementById('install').addEventListener('click',async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;document.getElementById('install').style.display='none'});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+</script></body></html>
